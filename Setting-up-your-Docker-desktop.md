@@ -110,7 +110,7 @@ You can learn more about JupyterLab [here.](https://jupyterlab.readthedocs.io/en
 * Open a terminal window on your computer (or use an existing terminal window). 
 * In the terminal, window type or copy and paste the following code and hit enter:
 ```
-docker pull fasstsimulation/fasst_simulation_tools:elmlab_3.3.2
+docker pull serbinsh/ngeearctic_elm_containers:elmlab_3.3.2
 ```
 
 ***
