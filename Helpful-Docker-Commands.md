@@ -1,5 +1,7 @@
 ## A few helpful commands for managing your Docker environment <br>
 
+### Cleanup environment
+
 You can cleanup ([prune](https://docs.docker.com/config/pruning/)) your environment to remove any images that are unused by taking up space on your computer
 
 **To cleanup unused images:**
@@ -52,6 +54,33 @@ The docker system prune command is a shortcut that prunes images, containers, an
 docker system prune --volumes
 ```
 
+<br>
+
+### Save Docker images to tar or tar.gz files and re-load for .tar/.tar.gz archive file <br>
+https://docs.docker.com/engine/reference/commandline/save/
+
+<br>
+
+e.g. Save your local copy of the ELM Docker image to a tar file <br>
+docker save serbinsh/ngeearctic_elm_containers:elm_v2-for-ngee_multiarch > testdocker.tar
+
+<br>
+
+e.g. Save your local copy of the ELM Docker image to a tar.gz file <br>
+docker save serbinsh/ngeearctic_elm_containers:elm_v2-for-ngee_multiarch | gzip > testdocker.tar.gz
+
+<br>
+
+Load Docker image from file <br>
+https://docs.docker.com/engine/reference/commandline/load/
+
+<br>
+
+e.g. Reload from a tar.gz file <br>
+
+docker load < testdocker.tar.gz
+
+<br>
 <br>
 
 [Return to Home](https://github.com/FASSt-simulation/fasst_simulation_tools/wiki)
