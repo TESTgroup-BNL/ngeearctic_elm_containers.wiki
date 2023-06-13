@@ -6,12 +6,12 @@ This advanced demo illustrates how to execute a single-pixel ELM v2 simulation a
 ### Part 1: Running a short ensemble simulation to demonstrate setting up, running, and viewing ensemble output
 First, you will need to download the ELM container designed to run ensembles. You can copy and paste the following code in your terminal window
 ```
-docker pull fasstsimulation/elm-builds:elm_v2-for-ngee-serial_multiarch
+docker pull serbinsh/ngeearctic_elm_containers:elm_v2-for-ngee-serial_multiarch
 ```
 
 To perform a quick ensemble, you can copy and paste the following code in your terminal window
 ```
-docker run -t -i --hostname=docker --user modeluser -v elmdata:/inputdata -v elmoutput:/output fasstsimulation/elm-builds:elm_v2-for-ngee-serial_multiarch /scripts/OLMT_ens_docker_example.sh --site_name=kougarok --ad_spinup_years=10 --final_spinup_years=20 --transient_years=5 --num_ens=6 --num_groups=3
+docker run -t -i --hostname=docker --user modeluser -v elmdata:/inputdata -v elmoutput:/output serbinsh/ngeearctic_elm_containers:elm_v2-for-ngee-serial_multiarch /scripts/OLMT_ens_docker_example.sh --site_name=kougarok --ad_spinup_years=10 --final_spinup_years=20 --transient_years=5 --num_ens=6 --num_groups=3
 ```
 
 This will execute an ensemble with the following options: <br>
@@ -71,12 +71,12 @@ If you have not already done so, create a new docker volume called "elmwork" eit
 To view the output from the initial ensemble output, you need to start the elmlab_3.3.2 container (if it's not already running on your host machine). If you plan to edit the ensemble run and restart, you should open the elmlab_3.3.2 container with the additional `elmwork` volume mapped to the internal container directory "work"
 
 ```
-docker run -p 8888:8888 -v elmdata:/home/jovyan/inputdata -v elmoutput:/home/jovyan/output -v elmwork:/home/jovyan/work/ fasstsimulation/fasst_simulation_tools:elmlab_3.3.2
+docker run -p 8888:8888 -v elmdata:/home/jovyan/inputdata -v elmoutput:/home/jovyan/output -v elmwork:/home/jovyan/work/ serbinsh/ngeearctic_elm_containers:elmlab_3.3.2
 ```
 
 <br>
 
-Once the container loads and you open the browser tab to enter into the Jupyter-Lab environment, you can navigate to the output location fo the new ensemble run.  Do this by opening the `output` folder in the directory tree on the left
+Once the container loads and you open the browser tab to enter into the Jupyter-Lab environment, you can navigate to the output location of the new ensemble run.  Do this by opening the `output` folder in the directory tree on the left
 
 ![Screen Shot 2022-10-07 at 11 55 26 AM](https://user-images.githubusercontent.com/3067369/194596528-16a77180-cf0a-48e4-95e5-5bfd3f6de62f.png)
 
@@ -132,30 +132,30 @@ Once you select the output you wish to plot, in step 5 the notebook will load th
 Using these output objects, a series of standardized plots will then generate ensemble plots including all ensemble member output read into Python in step 5, for example a plot of Gross Primary Productivity (GPP)
 ![ensGPP](https://user-images.githubusercontent.com/3067369/194400571-3920d01f-bdbf-44e2-9b9b-217cd6260737.png)
 
-Using this provided notebook, you can modify the plots, add new variables or change the way the ensemble results are plotted.  Just dont forget to save a copy of your new notebook to your host computer before logging out of the Jupyter-Lab environment!
+Using this provided notebook, you can modify the plots, add new variables or change the way the ensemble results are plotted.  Just don't forget to save a copy of your new notebook to your host computer before logging out of the Jupyter-Lab environment!
 
 <br>
 <br>
 <br>
 
 ### Part 3: Revising and restarting an ELM ensemble run
-You can revise the previous simulation experiment by increasing the length of the spinup and transient runs. For example, you could modify the spinup and transient run length. The below example will run a 200 year AD and 600 final spinup, and simulate then full transient period (1850-2014) for a similar 6-ensemble simulation
+You can revise the previous simulation experiment by increasing the length of the spinup and transient runs. For example, you could modify the spinup and transient run length. The below example will run a 200-year AD and 600 final spinup, and simulate then a full transient period (1850-2014) for a similar 6-ensemble simulation
 
 ```
-docker run -t -i --hostname=docker --user modeluser -v elmdata:/inputdata -v elmoutput:/output fasstsimulation/elm-builds:elm_v2-for-ngee-serial_multiarch /scripts/OLMT_ens_docker_example.sh --site_name=kougarok --ad_spinup_years=200 --final_spinup_years=600 --num_ens=6 --num_groups=3
-```
-
-<br>
-
-You may also want to experiment with changing the parameter options, including what ELM parameters are considered in the perturbation experiment, what PFTs to target for each site, as well as the parameter ranges. To do this, if not already running, start the jupyter-lab container environment.  However in this case you want to also include the "elmwork" volume, e.g. 
-
-```
-docker run -p 8888:8888 -v elmdata:/home/jovyan/inputdata -v elmoutput:/home/jovyan/output -v elmwork:/home/jovyan/work/ fasstsimulation/fasst_simulation_tools:elmlab_3.3.2
+docker run -t -i --hostname=docker --user modeluser -v elmdata:/inputdata -v elmoutput:/output serbinsh/ngeearctic_elm_containers:elm_v2-for-ngee-serial_multiarch /scripts/OLMT_ens_docker_example.sh --site_name=kougarok --ad_spinup_years=200 --final_spinup_years=600 --num_ens=6 --num_groups=3
 ```
 
 <br>
 
-After you have run the default example ensemble case you can copy the file that controls the parameter options from that case directory to the "work" directory in the jupyter-lab environment.  To do this navigate, go to the `output/cime_run_dirs/UQ/OLMT_ens_AK-K64G_ICB20TRCNPRDCTCBC` and copy the file labeled `param_list_example_kougarok` Go back to the root of the "work" directory and paste the file
+You may also want to experiment with changing the parameter options, including what ELM parameters are considered in the perturbation experiment, what PFTs to target for each site, as well as the parameter ranges. To do this, if not already running, start the Jupyter-lab container environment.  However in this case you want to also include the "elmwork" volume, e.g. 
+
+```
+docker run -p 8888:8888 -v elmdata:/home/jovyan/inputdata -v elmoutput:/home/jovyan/output -v elmwork:/home/jovyan/work/ serbinsh/ngeearctic_elm_containers:elmlab_3.3.2
+```
+
+<br>
+
+After you have run the default example ensemble case you can copy the file that controls the parameter options from that case directory to the "work" directory in the Jupyter-lab environment.  To do this navigate, go to the `output/cime_run_dirs/UQ/OLMT_ens_AK-K64G_ICB20TRCNPRDCTCBC` and copy the file labeled `param_list_example_kougarok` Go back to the root of the "work" directory and paste the file
 
 <br>
 
@@ -181,7 +181,7 @@ After you have saved your new parameter file in the /work directory, you can sta
 
 ```
 docker run -t -i --hostname=docker --user modeluser -v elmdata:/inputdata -v elmoutput:/output \
--v elmwork:/example_inputs fasstsimulation/elm-builds:elm_v2-for-ngee-serial_multiarch /scripts/OLMT_ens_docker_example.sh \
+-v elmwork:/example_inputs serbinsh/ngeearctic_elm_containers:elm_v2-for-ngee-serial_multiarch /scripts/OLMT_ens_docker_example.sh \
 --site_name=kougarok --case_prefix=OLMT_ens2 --ad_spinup_years=10 --final_spinup_years=20 \
 --transient_years=5 --num_ens=6 --num_groups=2 --param_list=/example_inputs/param_list_example_kougarok_v2
 ```
@@ -226,7 +226,7 @@ After you create the new parameter file, you can start a new ensemble simulation
 
 ```
 docker run -t -i --hostname=docker --user modeluser -v elmdata:/inputdata -v elmoutput:/output \
--v elmwork:/example_inputs fasstsimulation/elm-builds:elm_v2-for-ngee-serial_multiarch /scripts/OLMT_ens_docker_example.sh \
+-v elmwork:/example_inputs serbinsh/ngeearctic_elm_containers:elm_v2-for-ngee-serial_multiarch /scripts/OLMT_ens_docker_example.sh \
 --site_name=kougarok --case_prefix=OLMT_ens_sla_flnr --ad_spinup_years=30 --final_spinup_years=60 \
 --transient_years=20 --num_ens=4 --num_groups=2 --param_list=/example_inputs/param_list_example_kougarok_flnr_sla
 ```
@@ -279,4 +279,4 @@ There are several options you can tweak for running ensemble simulations.  These
 <br>
 <br>
 
-### [Return to Home](https://github.com/FASSt-simulation/fasst_simulation_tools/wiki)
+### [Return to Home](https://github.com/TESTgroup-BNL/ngeearctic_elm_containers/wiki)
