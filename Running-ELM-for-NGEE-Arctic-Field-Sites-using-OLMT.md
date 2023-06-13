@@ -19,7 +19,6 @@ Sometimes, we want a balance of speed and accuracy, so we are also including the
 * To perform a quick run for a single site, you can copy and paste the following code in your terminal window
 
 ```
-docker pull serbinsh/ngeearctic_elm_containers:elm_v2-for-ngee_multiarch
 docker run -t -i --hostname=docker --user modeluser -v elmdata:/inputdata -v elmoutput:/output serbinsh/ngeearctic_elm_containers:elm_v2-for-ngee_multiarch /scripts/OLMT_docker_example.sh --site_name=beo --ad_spinup_years=20 --final_spinup_years=30 --transient_years=5 --case_prefix=quick_run
 ```
 This code is broken down by color below to show what each part is doing and some of the options you can edit <br>
