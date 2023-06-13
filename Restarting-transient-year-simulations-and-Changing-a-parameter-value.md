@@ -1,4 +1,4 @@
-Here we are going to walk through how to restart an ELM run so that you can simulate a new transient period. This is useful for assessing the impact a change to parameter values will have on current (transient) year model output.<br>
+Here we are going to walk through how to restart an ELM run so that you can simulate a new transient period. This is useful for assessing the impact a change to parameter values will have on the current (transient) year model output. <br>
 
 # Step 1: Setting up a workspace volume named "elmwork" <br>
 * Make a workspace volume by running the following code in a terminal window
