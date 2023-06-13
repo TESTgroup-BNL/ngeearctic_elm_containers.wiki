@@ -141,10 +141,10 @@ To, `129.9990416468083`, a value nearly representing peat (130 kg m-3 at maximum
 **STEP 3. Re-Run the model of ***`1 year transient simulation`*** using OLMT** <br>
 
 
-- In Terminal for running ELM docker container, Type the following command, OR, copy/paste it, and hit enter/return. NOTE the command line is appended one more option ` --case_prefix=MySoilOM` so that this demo won't erase any previous same-site simulations.
+- In the Terminal for running ELM docker container, Type the following command, OR, copy/paste it, and hit enter/return. NOTE the command line is appended with one more option ` --case_prefix=MySoilOM` so that this demo won't erase any previous same-site simulations.
 
 ```
-docker run -t -i --hostname=docker --user=modeluser -v elmdata:/inputdata/ -v elmoutput:/output/ -v elmwork:/tmp/ fasstsimulation/elm-builds:elm_v2-for-ngee_multiarch /bin/bash /tools/OLMT/examples/site_fullrun_docker_transient_nyears.sh --transient_years=1 --case_prefix=MySoilOM
+docker run -t -i --hostname=docker --user=modeluser -v elmdata:/inputdata/ -v elmoutput:/output/ -v elmwork:/tmp/ serbinsh/ngeearctic_elm_containers:elm_v2-for-ngee_multiarch /bin/bash /tools/OLMT/examples/site_fullrun_docker_transient_nyears.sh --transient_years=1 --case_prefix=MySoilOM
 ```
 
 <br>
