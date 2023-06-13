@@ -4,7 +4,7 @@ ELM requires time series of nitrogen (N) and phosphorus (P) deposition from the 
 
 #### Case 0: Control case to compare against perturbed cases.
 
-First, we run a case with no changes to the N and P deposition data to use as a comparison with the other cases. If you have already run a case for Kougarok using [these instructions](https://github.com/FASSt-simulation/fasst_simulation_tools/wiki/Running-ELM-for-NGEE-Arctic-Field-Sites-using-OLMT). If you're not sure if you've run this case, you could always run the following to ensure you have the control case:
+First, we run a case with no changes to the N and P deposition data to use as a comparison with the other cases. If you have already run a case for Kougarok using [these instructions](https://github.com/TESTgroup-BNL/ngeearctic_elm_containers/wiki/Running-ELM-for-NGEE-Arctic-Field-Sites-using-OLMT). If you're not sure if you've run this case, you could always run the following to ensure you have the control case:
 
 ```
 docker run -t -i --hostname=docker --user modeluser -v elmdata:/inputdata -v elmoutput:/output serbinsh/ngeearctic_elm_containers:elm_v2-for-ngee_multiarch /scripts/OLMT_docker_example.sh --site_name=kougarok --ad_spinup_years=200 --final_spinup_years=600
@@ -30,7 +30,7 @@ docker run -t -i --hostname=docker --user modeluser -v elmdata:/inputdata -v elm
 
 ### Results:
 
-In the `elmlab_3.3.2` docker image, there is a script that allows us to compare results from two different simulations: `plot_ELM_compare_cases.ipynb`. You'll need an `elmlab_3.3.2` container running; you may already have one (check in docker desktop). If there isn't one running, you can start one using the instructions here: [Analyzing ELM Output in Jupyter Lab](https://github.com/FASSt-simulation/fasst_simulation_tools/wiki/Analyzing-ELM-Output-in-Jupyter-Lab).
+In the `elmlab_3.3.2` docker image, there is a script that allows us to compare results from two different simulations: `plot_ELM_compare_cases.ipynb`. You'll need an `elmlab_3.3.2` container running; you may already have one (check in docker desktop). If there isn't one running, you can start one using the instructions here: [Analyzing ELM Output in Jupyter Lab](https://github.com/TESTgroup-BNL/ngeearctic_elm_containers/wiki/Analyzing-ELM-Output-in-Jupyter-Lab).
 
 #### Comparing case 1 and case 0: impact of doubling nitrogen deposition
 
@@ -88,4 +88,4 @@ Above we saw that doubling the nitrogen deposition rate caused increases in ecos
 3. Try running a 5x longer spinup (note: this will take a while!) - you'll need to change the `--ad_spinup_years` and `--final_spinup_years` arguments to the `/scripts/OLMT_docker_example.sh` script in the `docker run` calls above.
 
 
-### [Return to Home](https://github.com/FASSt-simulation/fasst_simulation_tools/wiki)
+### [Return to Home](https://github.com/TESTgroup-BNL/ngeearctic_elm_containers/wiki)
