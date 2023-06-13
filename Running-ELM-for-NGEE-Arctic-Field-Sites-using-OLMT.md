@@ -54,7 +54,9 @@ docker run -t -i --hostname=docker --user modeluser -v elmdata:/inputdata -v elm
 
 # What next?
 You scan see that each simulation run generated its own volume in your docker desktop. Next, we will want to look at model output from these runs using Jupyter Lab notebooks <br>
+
 [Click here](https://github.com/TESTgroup-BNL/ngeearctic_elm_containers/wiki/Analyzing-ELM-Output-in-Jupyter-Lab) to open the tutorial on using Jupyter notebooks with ELM output 
+
 <br>
 <br>
 
