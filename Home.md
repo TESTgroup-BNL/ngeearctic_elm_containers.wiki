@@ -31,7 +31,7 @@ We will be using a series of Jupyter-Lab notebooks to dig through model output t
 * [AK K64G Demo Quick Start Guide 2c: Hydrology (soil-hydraulic parameters via texture and or OM)](https://github.com/TESTgroup-BNL/ngeearctic_elm_containers/wiki/AK-K64G-Demo-Quick-Start-Guide-2c:-Hydrology-(soil-hydraulic-parameters-via-texture--and-or-OM))
 
 # 5. Additional resources
-*   [Using a host directory instead of a Docker volume to store model data and/or ELM output](https://github.com/TESTgroup-BNL/ngeearctic_elm_containers/wiki/Downloading-met-data-to-user-computer-instead-of-docker)
+*   [Using a host directory instead of a Docker volume to store model data and/or ELM output](https://github.com/TESTgroup-BNL/ngeearctic_elm_containers/wiki/Using-host-directories-instead-of-Docker-volumes-for-model-data-or-ELM-output)
 
 *   [Jupyter Lab Container with Google Earth Engine](https://github.com/TESTgroup-BNL/ngeearctic_elm_containers/wiki/Jupyter-Lab-Container-with-Google-Earth-Engine:-for-model-data-evaluation) You can use this alternative Jupyter-Lab environment to analyze ELM output and develop notebooks that can compare model output with GEE remote sensing layers
 
