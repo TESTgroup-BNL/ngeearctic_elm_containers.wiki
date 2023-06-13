@@ -62,12 +62,18 @@ https://docs.docker.com/engine/reference/commandline/save/
 <br>
 
 e.g. Save your local copy of the ELM Docker image to a tar file <br>
+
+```
 docker save serbinsh/ngeearctic_elm_containers:elm_v2-for-ngee_multiarch > testdocker.tar
+```
 
 <br>
 
 e.g. Save your local copy of the ELM Docker image to a tar.gz file <br>
+
+```
 docker save serbinsh/ngeearctic_elm_containers:elm_v2-for-ngee_multiarch | gzip > testdocker.tar.gz
+```
 
 <br>
 
@@ -78,7 +84,9 @@ https://docs.docker.com/engine/reference/commandline/load/
 
 e.g. Reload from a tar.gz file <br>
 
+```
 docker load < testdocker.tar.gz
+```
 
 <br>
 <br>
