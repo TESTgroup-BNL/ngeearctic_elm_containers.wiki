@@ -1,5 +1,19 @@
 ## A few helpful commands for managing your Docker environment <br>
 
+### Inspect your Docker images
+
+e.g. 
+```
+docker image inspect 5871e133549f
+```
+
+or to find out what architecture the image is built for
+```
+lee-169142:~ sserbin$ docker image inspect 5871e133549f | grep Architecture
+        "Architecture": "arm64",
+```
+
+
 ### Cleanup environment
 
 You can cleanup ([prune](https://docs.docker.com/config/pruning/)) your environment to remove any images that are unused by taking up space on your computer
